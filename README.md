@@ -26,11 +26,11 @@ This section is dedicated to random programming experiments that probably don't 
 
 | Path | What it is |
 |------|------------|
-| `College/` | University coursework: written notes for Software Engineering and IPE, plus the Graph ("Time To Live") assignment. |
-| `Courses/` | Material from external courses: Harvard CS50x and CS50 AI, USP Data Science notebooks, a UAMx webapp exercise, and UFFS research/notes. |
-| `Experiments/` | The main playground: competitive programming solutions, data structures, file handling, graph algorithms and a Snake pathfinding game. |
-| `webapp/` | Node + React app that browses this repository in the browser and executes C, C++ and Python experiments. |
-| `Makefile` | Convenience targets for the webapp and for compiling every C++ file under Competitive Programming. |
+| `College/` | University coursework — notes and assignments, organized by term/course. |
+| `Courses/` | Material from external courses, organized by institution and course. |
+| `Experiments/` | The main playground — mixed languages and topics, one folder per experiment. |
+| `webapp/` | Node + React app that browses this repository in the browser and runs source files. |
+| `Makefile` | Convenience targets for the webapp and for bulk-compiling competitive programming sources. |
 | `README.md` | This file — the map you are reading. |
 
 Everything below the root is plain notes and source code; there are no build systems outside `webapp/` and the small per-folder `Makefile`s.
@@ -39,76 +39,17 @@ Everything below the root is plain notes and source code; there are no build sys
 
 ## College
 
-University notes and graded work, mostly in Portuguese.
-
-| Path | Contents |
-|------|----------|
-| `College/Fourth/Engenharia-de-Software/` | Software Engineering notes: project management cycles, quality assurance and the V-model (`gerencia-projetos.md`), plus black-box testing and test-case structure (`testes.md`). |
-| `College/Fourth/IPE/` | Notes for *Introdução à Prática de Extensão* (`anotacoes.md`). |
-| `College/Trabalhos/Grafos/` | Graph assignment **"Trabalho 1 — Time To Live"**: a C++ graph library (`Aresta.*`, `Grafo.*`) with an adjacency-matrix implementation, a TTL-based breadth-first search that reports which nodes never receive a message, the assignment brief (`comanda.pdf`) and 16 input/output/image test cases under `testes/`. |
+Notes and graded work from university courses, mostly in Portuguese. The layout follows `College/<term>/<course>/` for notes, with larger assignments grouped under `College/Trabalhos/<course>/`. Assignments may ship with their brief and their own test data alongside the source.
 
 ## Courses
 
-Material collected while taking external courses. Numbers are approximate file counts, not completed lessons.
-
-| Path | Contents |
-|------|----------|
-| `Courses/Harvard/CS50x/Week_1/` | Week 1 of CS50x in C: `Hello`, `Mario` and `Credit`, plus a small README on the CS50 manual. |
-| `Courses/Harvard/CS50 AI/Week 1/` | CS50 AI *Degrees* project: `degrees.py` finds the shortest path between actors through movies using BFS/DFS frontier helpers in `util.py`, with small and large CSV datasets. |
-| `Courses/USP/Introdução a Ciência de Dados/` | Python/data-science notebooks: data structures and decision making, decision structures and functions, and a first optional exercise list. |
-| `Courses/Universidad Autónoma de Madrid/UAMx/` | A MOOC webapp unit exercise (`mooc/U1/`) with HTML/CSS and JSON data. |
-| `Courses/Universidade Federal da Fronteira Sul/` | LaTeX note template (`Anotações/Teste/`), a graph exercise (`Exercícios/Grafos/trabalho_1/`: circles/graphs in C++), and a case study of the old Computer Science course website (`Colaboration/cc.uffs.edu.br/`). |
+Exercises and notes collected while taking external courses, grouped by institution and then by course or unit. Expect a mix of notebooks, small programs, reading notes and the occasional data file. Course material is kept as-is; it is not necessarily complete.
 
 ## Experiments
 
-The largest part of the repository. `Experiments/Competitive Programming` is the only subtree wired into the root `Makefile`.
+The playground and the least formal part of the repository. It is organized by topic rather than by project, and each folder is self-contained: a new experiment usually means a new folder, not a new rule. Contents range across C, C++, Python, notebooks and scratch files, and the set of topics grows over time — treat the directory tree as the source of truth rather than this file.
 
-### Competitive Programming
-
-Solutions grouped by judge, each problem in its own folder with a `main.cpp`.
-
-| Folder | Contents |
-|--------|----------|
-| `Beecrowd/` | 11 problems, including `botas-perdidas`, `trilhos`, `olimpiadas-de-natal`, `novos-seguidores` and `vector-iv`. |
-| `CSES/` | 6 problems: `apartments`, `distinct-numbers`, `ferris-wheel`, `movie-festival`, `restaurant-costumers`, `hidden-integer`. |
-| `Codeforces/` | 4 problems: `closest-left`, `cyclic-components`, `fast-search`, `hit-the-lottery`. |
-| `VJudge/` | 16 problems from mixed sources, including `abc-arc`, `graph`, `love-triangle`, `win-or-lose` and `good_integer` (with a second attempt). |
-| `Legacy/C++/` | Older algorithm scratch files: istream tricks, fraction simplification, primes, stack/parenthesis checks, sorting, string manipulation, etc. Compiled `.out` files are checked in. |
-| `Legacy/Python/` | Early Python experiments (`main.py`, `queue.py`). |
-
-### Data Structures
-
-Small C implementations and notebooks used to study classic structures.
-
-| Path | Contents |
-|------|----------|
-| `Hash Tables/hash.ipynb` | Hash table insertion/lookup exercises in Python. |
-| `Linked Lists/` | Node creation and a recursive linked-list implementation. |
-| `Queues/miau.c` | Queue built on a sentinel + linked nodes. |
-| `Stacks/Trabalho de Pilhas/` | Stack assignment (`20240002508.c`). |
-| `Testing/twolists.c` | Merging two linked lists. |
-
-### File Management
-
-C exercises around reading and writing files.
-
-| Path | Contents |
-|------|----------|
-| `Aula de 14-03/` | `reverse.c` plus sample input/output text files. |
-| `Exercicio A/` | A file-handling exercise (compiled `a.out` included). |
-| `Exercicios B/` | Another file-handling exercise. |
-
-### Grafos
-
-Graph work beyond the College assignment.
-
-| Path | Contents |
-|------|----------|
-| `grafo/` | Class-based C++ graph library split into `Aresta/` and `Grafo/` modules, built with its own `Makefile`. |
-| `algoritmo-grafo-completo/` | Small program that checks whether an adjacency matrix represents a complete graph. |
-| `grafo-visualized/` | Python **Snake AI playground**: `game.py` runs an autonomous snake with matplotlib animation, and `pathfinding.py` is the exercise where BFS/DFS pathfinding is implemented on a grid treated as a graph. Requires `matplotlib` and `numpy` (`requirements.txt`). |
-
-> Note: local build artifacts (`.out`, compiled binaries, `.exe`, `.obj`, `.venv/`) exist in several folders. The `.venv` under `grafo-visualized/` is untracked.
+`Experiments/Competitive Programming` is the only subtree wired into the root `Makefile`'s bulk-compile target. Elsewhere, folders with a `Makefile` build themselves, and compiled artifacts may be committed next to their sources.
 
 ---
 
