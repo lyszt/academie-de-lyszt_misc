@@ -39,15 +39,15 @@ There are no build systems outside `webapp/` and the per-folder `Makefile`s.
 
 ## College
 
-University notes and assignments, mostly in Portuguese. Notes are under `College/<term>/<course>/`; larger assignments under `College/Trabalhos/<course>/`. Assignments include the brief and test data where relevant.
+University notes and assignments, mostly in Portuguese. Notes are under `College/<term>/<course>/`; larger assignments under `College/Trabalhos/<course>/`.
 
 ## Courses
 
-Notes and exercises from external courses, grouped by institution and then course or unit. Formats vary: notebooks, small programs, notes, data files. Material is kept as-is and is not necessarily complete.
+Notes and exercises from external courses, grouped by institution and then course or unit.
 
 ## Experiments
 
-Experiments grouped by topic. Each folder is self-contained and languages vary (C, C++, Python, notebooks). New folders are added over time, so browse the tree for current contents.
+Experiments grouped by topic, in C, C++, Python and notebooks.
 
 `Experiments/Competitive Programming` is the only subtree handled by the root `Makefile` compile target. Some other folders have their own `Makefile`.
 
