@@ -20,7 +20,132 @@ Charles Baudelaire, Petits poèmes en prose, 1869
 
 This section is dedicated to random programming experiments that probably don't make sense to anyone except me. Code that might solve problems, but also might summon Cthulhu.
 
+---
+
+# Repository map
+
+| Path | What it is |
+|------|------------|
+| `College/` | University coursework: written notes for Software Engineering and IPE, plus the Graph ("Time To Live") assignment. |
+| `Courses/` | Material from external courses: Harvard CS50x and CS50 AI, USP Data Science notebooks, a UAMx webapp exercise, and UFFS research/notes. |
+| `Experiments/` | The main playground: competitive programming solutions, data structures, file handling, graph algorithms and a Snake pathfinding game. |
+| `webapp/` | Node + React app that browses this repository in the browser and executes C, C++ and Python experiments. |
+| `Makefile` | Convenience targets for the webapp and for compiling every C++ file under Competitive Programming. |
+| `README.md` | This file — the map you are reading. |
+
+Everything below the root is plain notes and source code; there are no build systems outside `webapp/` and the small per-folder `Makefile`s.
+
+---
+
+## College
+
+University notes and graded work, mostly in Portuguese.
+
+| Path | Contents |
+|------|----------|
+| `College/Fourth/Engenharia-de-Software/` | Software Engineering notes: project management cycles, quality assurance and the V-model (`gerencia-projetos.md`), plus black-box testing and test-case structure (`testes.md`). |
+| `College/Fourth/IPE/` | Notes for *Introdução à Prática de Extensão* (`anotacoes.md`). |
+| `College/Trabalhos/Grafos/` | Graph assignment **"Trabalho 1 — Time To Live"**: a C++ graph library (`Aresta.*`, `Grafo.*`) with an adjacency-matrix implementation, a TTL-based breadth-first search that reports which nodes never receive a message, the assignment brief (`comanda.pdf`) and 16 input/output/image test cases under `testes/`. |
+
+## Courses
+
+Material collected while taking external courses. Numbers are approximate file counts, not completed lessons.
+
+| Path | Contents |
+|------|----------|
+| `Courses/Harvard/CS50x/Week_1/` | Week 1 of CS50x in C: `Hello`, `Mario` and `Credit`, plus a small README on the CS50 manual. |
+| `Courses/Harvard/CS50 AI/Week 1/` | CS50 AI *Degrees* project: `degrees.py` finds the shortest path between actors through movies using BFS/DFS frontier helpers in `util.py`, with small and large CSV datasets. |
+| `Courses/USP/Introdução a Ciência de Dados/` | Python/data-science notebooks: data structures and decision making, decision structures and functions, and a first optional exercise list. |
+| `Courses/Universidad Autónoma de Madrid/UAMx/` | A MOOC webapp unit exercise (`mooc/U1/`) with HTML/CSS and JSON data. |
+| `Courses/Universidade Federal da Fronteira Sul/` | LaTeX note template (`Anotações/Teste/`), a graph exercise (`Exercícios/Grafos/trabalho_1/`: circles/graphs in C++), and a case study of the old Computer Science course website (`Colaboration/cc.uffs.edu.br/`). |
+
+## Experiments
+
+The largest part of the repository. `Experiments/Competitive Programming` is the only subtree wired into the root `Makefile`.
+
+### Competitive Programming
+
+Solutions grouped by judge, each problem in its own folder with a `main.cpp`.
+
+| Folder | Contents |
+|--------|----------|
+| `Beecrowd/` | 11 problems, including `botas-perdidas`, `trilhos`, `olimpiadas-de-natal`, `novos-seguidores` and `vector-iv`. |
+| `CSES/` | 6 problems: `apartments`, `distinct-numbers`, `ferris-wheel`, `movie-festival`, `restaurant-costumers`, `hidden-integer`. |
+| `Codeforces/` | 4 problems: `closest-left`, `cyclic-components`, `fast-search`, `hit-the-lottery`. |
+| `VJudge/` | 16 problems from mixed sources, including `abc-arc`, `graph`, `love-triangle`, `win-or-lose` and `good_integer` (with a second attempt). |
+| `Legacy/C++/` | Older algorithm scratch files: istream tricks, fraction simplification, primes, stack/parenthesis checks, sorting, string manipulation, etc. Compiled `.out` files are checked in. |
+| `Legacy/Python/` | Early Python experiments (`main.py`, `queue.py`). |
+
+### Data Structures
+
+Small C implementations and notebooks used to study classic structures.
+
+| Path | Contents |
+|------|----------|
+| `Hash Tables/hash.ipynb` | Hash table insertion/lookup exercises in Python. |
+| `Linked Lists/` | Node creation and a recursive linked-list implementation. |
+| `Queues/miau.c` | Queue built on a sentinel + linked nodes. |
+| `Stacks/Trabalho de Pilhas/` | Stack assignment (`20240002508.c`). |
+| `Testing/twolists.c` | Merging two linked lists. |
+
+### File Management
+
+C exercises around reading and writing files.
+
+| Path | Contents |
+|------|----------|
+| `Aula de 14-03/` | `reverse.c` plus sample input/output text files. |
+| `Exercicio A/` | A file-handling exercise (compiled `a.out` included). |
+| `Exercicios B/` | Another file-handling exercise. |
+
+### Grafos
+
+Graph work beyond the College assignment.
+
+| Path | Contents |
+|------|----------|
+| `grafo/` | Class-based C++ graph library split into `Aresta/` and `Grafo/` modules, built with its own `Makefile`. |
+| `algoritmo-grafo-completo/` | Small program that checks whether an adjacency matrix represents a complete graph. |
+| `grafo-visualized/` | Python **Snake AI playground**: `game.py` runs an autonomous snake with matplotlib animation, and `pathfinding.py` is the exercise where BFS/DFS pathfinding is implemented on a grid treated as a graph. Requires `matplotlib` and `numpy` (`requirements.txt`). |
+
+> Note: local build artifacts (`.out`, compiled binaries, `.exe`, `.obj`, `.venv/`) exist in several folders. The `.venv` under `grafo-visualized/` is untracked.
+
+---
+
+## Web app
+
+`webapp/` is a small local tool: browse notes in the browser and run experiments directly. Full details are in [`webapp/README.md`](webapp/README.md).
+
+- **Server** — Node + Express 5 + TypeScript (via `tsx`). Walks `College`, `Courses` and `Experiments`, serves files/PDFs/notebooks, and compiles + runs C, C++ and Python in a temp directory with a 10-second timeout and 256 KB output cap.
+- **Client** — React 19 + Vite + TypeScript. File tree, Markdown and Jupyter rendering, syntax highlighting, and an execute panel.
+- **API** — `GET /api/tree`, `GET /api/file?path=…`, `GET /api/pdf?path=…`, `POST /api/execute { path }`.
+
+Requirements: Node 20+, `gcc`, `g++`, `python3`.
+
+```bash
+cd webapp
+npm install
+npm run dev        # client http://localhost:5173, server http://localhost:4000
+```
+
+> The execute endpoint runs arbitrary repository code with the server's privileges. It is intended for local use only; do not expose it to an untrusted network.
+
+## Root Makefile
+
+```bash
+make install        # install webapp dependencies
+make run            # run server + client in watch mode
+make build          # build the client for production
+make start          # run the API server without watch mode
+make clean          # remove build output and installed dependencies
+make compile        # compile every .cpp under Experiments/Competitive Programming
+make compile-clean  # remove the generated .out binaries
+```
+
+---
+
 # Current ideas
+
 | Name                      | Language                                            | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
 |---------------------------|-----------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | Scarlet Gateway II        | HTML + Javascript or HTML + Javascript & Frameworks | What if we recreated the Scarlett Gateway, but inside our portfolio website? Sadly of course, Github Pages doesn't allow for PHP and other back-end related services, so certain aspects are impossible. If we find another way, it might be more effective.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
