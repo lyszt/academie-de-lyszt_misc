@@ -26,14 +26,14 @@ This section is dedicated to random programming experiments that probably don't 
 
 | Path | What it is |
 |------|------------|
-| `College/` | University coursework — notes and assignments, organized by term/course. |
-| `Courses/` | Material from external courses, organized by institution and course. |
-| `Experiments/` | The main playground — mixed languages and topics, one folder per experiment. |
-| `webapp/` | Node + React app that browses this repository in the browser and runs source files. |
-| `Makefile` | Convenience targets for the webapp and for bulk-compiling competitive programming sources. |
-| `README.md` | This file — the map you are reading. |
+| `College/` | University notes and assignments, organized by term and course. |
+| `Courses/` | Notes and exercises from external courses, organized by institution and course. |
+| `Experiments/` | Experiments, grouped by topic. |
+| `webapp/` | Node and React app for browsing this repo and running code files. |
+| `Makefile` | Commands for the webapp and for compiling competitive programming files. |
+| `README.md` | This file. |
 
-Everything below the root is plain notes and source code; there are no build systems outside `webapp/` and the small per-folder `Makefile`s.
+There are no build systems outside `webapp/` and the per-folder `Makefile`s.
 
 ---
 
