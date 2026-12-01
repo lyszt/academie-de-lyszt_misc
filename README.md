@@ -39,27 +39,27 @@ There are no build systems outside `webapp/` and the per-folder `Makefile`s.
 
 ## College
 
-Notes and graded work from university courses, mostly in Portuguese. The layout follows `College/<term>/<course>/` for notes, with larger assignments grouped under `College/Trabalhos/<course>/`. Assignments may ship with their brief and their own test data alongside the source.
+University notes and assignments, mostly in Portuguese. Notes are under `College/<term>/<course>/`; larger assignments under `College/Trabalhos/<course>/`. Assignments include the brief and test data where relevant.
 
 ## Courses
 
-Exercises and notes collected while taking external courses, grouped by institution and then by course or unit. Expect a mix of notebooks, small programs, reading notes and the occasional data file. Course material is kept as-is; it is not necessarily complete.
+Notes and exercises from external courses, grouped by institution and then course or unit. Formats vary: notebooks, small programs, notes, data files. Material is kept as-is and is not necessarily complete.
 
 ## Experiments
 
-The playground and the least formal part of the repository. It is organized by topic rather than by project, and each folder is self-contained: a new experiment usually means a new folder, not a new rule. Contents range across C, C++, Python, notebooks and scratch files, and the set of topics grows over time — treat the directory tree as the source of truth rather than this file.
+Experiments grouped by topic. Each folder is self-contained and languages vary (C, C++, Python, notebooks). New folders are added over time, so browse the tree for current contents.
 
-`Experiments/Competitive Programming` is the only subtree wired into the root `Makefile`'s bulk-compile target. Elsewhere, folders with a `Makefile` build themselves, and compiled artifacts may be committed next to their sources.
+`Experiments/Competitive Programming` is the only subtree handled by the root `Makefile` compile target. Some other folders have their own `Makefile`.
 
 ---
 
 ## Web app
 
-`webapp/` is a small local tool: browse notes in the browser and run experiments directly. Full details are in [`webapp/README.md`](webapp/README.md).
+Local tool for browsing notes and running code from the browser. Details are in [`webapp/README.md`](webapp/README.md).
 
-- **Server** — Node + Express 5 + TypeScript (via `tsx`). Walks `College`, `Courses` and `Experiments`, serves files/PDFs/notebooks, and compiles + runs C, C++ and Python in a temp directory with a 10-second timeout and 256 KB output cap.
-- **Client** — React 19 + Vite + TypeScript. File tree, Markdown and Jupyter rendering, syntax highlighting, and an execute panel.
-- **API** — `GET /api/tree`, `GET /api/file?path=…`, `GET /api/pdf?path=…`, `POST /api/execute { path }`.
+- **Server**: Node, Express 5, TypeScript (via `tsx`). Serves `College`, `Courses` and `Experiments`; compiles and runs C, C++ and Python in a temp directory, with a 10-second timeout and 256 KB output cap.
+- **Client**: React 19, Vite, TypeScript. File tree, Markdown and notebook rendering, syntax highlighting, execute panel.
+- **API**: `GET /api/tree`, `GET /api/file?path=…`, `GET /api/pdf?path=…`, `POST /api/execute { path }`.
 
 Requirements: Node 20+, `gcc`, `g++`, `python3`.
 
@@ -69,7 +69,7 @@ npm install
 npm run dev        # client http://localhost:5173, server http://localhost:4000
 ```
 
-> The execute endpoint runs arbitrary repository code with the server's privileges. It is intended for local use only; do not expose it to an untrusted network.
+> The execute endpoint runs arbitrary repository code with the server's privileges. Local use only; do not expose it to an untrusted network.
 
 ## Root Makefile
 
